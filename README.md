@@ -38,15 +38,15 @@ The fade between pages does not work if you open the files directly, so use Live
 
 ### Home
 
-![Home page](https://res.cloudinary.com/duzljw2pp/image/upload/f_auto,q_auto,w_1200/v1793884971/captura-index_ndjbna.png)
+![Home page](https://res.cloudinary.com/duzljw2pp/image/upload/f_auto,q_auto,w_1200/v1795784753/captura-index-nueva_zzhrcr.png)
 
 ### Podcast
 
-![Podcast page](https://res.cloudinary.com/duzljw2pp/image/upload/f_auto,q_auto,w_1200/v1793884971/captura-podcast_ewrb6d.png)
+![Podcast page](https://res.cloudinary.com/duzljw2pp/image/upload/f_auto,q_auto,w_1200/v1795784753/captura-podcast-nueva_jvowsd.png)
 
 ### Episode
 
-![Episode page](https://res.cloudinary.com/duzljw2pp/image/upload/f_auto,q_auto,w_1200/v1793884971/captura-episode_keaqnn.png)
+![Episode page](https://res.cloudinary.com/duzljw2pp/image/upload/f_auto,q_auto,w_1200/v1795784753/captura-episode-nueva_rjimel.png)
 
 ## Credits
 
