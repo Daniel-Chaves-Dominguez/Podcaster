@@ -12,6 +12,8 @@ Project made by **Daniel Chaves Domínguez** (2nd year DAW) for the Web Interfac
 - **Podcast (`podcast.html`):** the details of the podcast and a table with its 138 episodes, grouped by topic. Each card on the home page takes you to its topic in the table.
 - **Episode (`episode.html`):** the description of an episode, with links to YouTube, and an HTML5 audio player.
 
+All the pages share the same header, with a menu to move between the three views, and the same footer.
+
 All the animations and effects are made with CSS.
 
 ## Folder structure
@@ -47,6 +49,17 @@ The fade between pages does not work if you open the files directly, so use Live
 ### Episode
 
 ![Episode page](https://res.cloudinary.com/duzljw2pp/image/upload/f_auto,q_auto,w_1200/v1795784753/captura-episode-nueva_rjimel.png)
+
+## Next steps
+
+This started as a class project, but I want to keep improving it once it has been marked:
+
+- Rename the site from "Podcaster" to "Black Mango" and share it with the podcast's creators.
+- Remove the parts the exercise asked for but that do not do anything yet: the "Author" text on the cards, the badge and the search field.
+- Make every episode open its own page or its own video, instead of all of them opening the same example episode.
+- Add a search that really filters the topics, using JavaScript, which was not allowed in this exercise.
+- Translate the labels that had to stay in English (Episodes, Title, Date and Duration).
+- Keep adding the new episodes as they come out.
 
 ## Credits
 
