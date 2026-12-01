@@ -40,9 +40,9 @@
   padding: 0;
 }
 
-/* Deja hueco a la cabecera fija al saltar a un tema */
+/* Al saltar a un tema solo se mueve la tabla: la página no baja y se siguen viendo el botón de volver y "Episodes" */
 html {
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 20rem;
 }
 
 body {
@@ -155,10 +155,10 @@ a:active {
 
 .nav__link {
   display: block;
-  padding: 0.4rem 0.9rem;
+  padding: 0.45rem 1.1rem;
   border-radius: 20px;
   color: var(--text);
-  font-size: 0.85rem;
+  font-size: 1.05rem;
   font-weight: 600;
   transition: color 0.2s, background-color 0.2s, transform 0.2s;
 }
@@ -302,7 +302,8 @@ a:active {
   align-items: center;
   gap: 0.6rem;
   width: fit-content;
-  margin: 0 0 15rem auto;
+  /* El borde derecho cuadra con el final del menú de la cabecera, también en pantallas anchas */
+  margin: 0 min(calc(54px + 1.1rem), calc(702px + 1.1rem - 50vw)) 15rem auto;
   padding: 0.5rem;
   background-color: rgba(12, 12, 15, 0.65);
   border: 1px solid var(--line);
@@ -934,16 +935,6 @@ a:active {
   font-size: 0.85rem;
 }
 
-.footer__bottom {
-  max-width: 1280px;
-  margin: 2rem auto 0;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 0.75rem;
-  text-align: center;
-}
-
 
 /* ---------- Animaciones: fondo ---------- */
 
@@ -1102,32 +1093,6 @@ body::after {
     background-position: 100% 0;
   }
 }
-
-/* Barra de arriba que se llena al bajar por la página */
-.header::before {
-  content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 10;
-  width: 100%;
-  height: 3px;
-  background-image: linear-gradient(90deg, var(--mango-light), var(--mango-dark));
-  transform: scaleX(0);
-  transform-origin: left;
-  animation: scroll-progress linear both;
-  animation-timeline: scroll(root);
-}
-
-@keyframes scroll-progress {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
 
 /* ---------- Animaciones: portada ---------- */
 
@@ -1387,7 +1352,7 @@ body::after {
 
   .nav__link {
     padding: 0.35rem 0.7rem;
-    font-size: 0.8rem;
+    font-size: 0.9rem;
   }
 
   .footer {
