@@ -1,12 +1,3 @@
-/* =========================================================
-   Podcaster - Black Mango
-   Hoja de estilos principal
-   Autor: Daniel Chaves Domínguez (2º DAW)
-   ========================================================= */
-
-
-/* ---------- Variables ---------- */
-
 :root {
   color-scheme: dark;
 
@@ -29,9 +20,6 @@
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
 }
 
-
-/* ---------- Base ---------- */
-
 *,
 *::before,
 *::after {
@@ -40,7 +28,6 @@
   padding: 0;
 }
 
-/* Al saltar a un tema solo se mueve la tabla: la página no baja y se siguen viendo el botón de volver y "Episodes" */
 html {
   scroll-padding-top: 20rem;
 }
@@ -77,7 +64,6 @@ a:active {
   color: var(--mango-dark);
 }
 
-/* Oculta un texto a la vista, pero lo sigue leyendo un lector de pantalla */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -87,7 +73,6 @@ a:active {
   white-space: nowrap;
 }
 
-/* Tipografía común de los títulos */
 .header__title,
 .footer__title,
 .card__title,
@@ -101,7 +86,6 @@ a:active {
   line-height: 1.1;
 }
 
-/* Cajas con el mismo fondo, borde y sombra */
 .card__body,
 .sidebar,
 .episodes-count,
@@ -112,9 +96,6 @@ a:active {
   border-radius: var(--radius);
   box-shadow: var(--shadow);
 }
-
-
-/* ---------- Cabecera ---------- */
 
 .header {
   display: flex;
@@ -138,9 +119,6 @@ a:active {
   align-items: center;
   gap: 0.7rem;
 }
-
-
-/* ---------- Menú de navegación ---------- */
 
 .nav {
   margin-left: auto;
@@ -175,14 +153,10 @@ a:active {
   transform: scale(0.95);
 }
 
-/* La página en la que estás se marca en naranja */
 .nav__link[aria-current="page"] {
   background-color: rgba(255, 159, 28, 0.12);
   color: var(--mango);
 }
-
-
-/* ---------- Indicador de carga ---------- */
 
 .loader {
   width: 30px;
@@ -210,19 +184,12 @@ a:active {
   }
 }
 
-
-/* ---------- Contenido principal ---------- */
-
 .main {
   max-width: 1280px;
   margin: 0 auto;
   padding: 1.5rem 2.5rem 2rem;
 }
 
-
-/* ---------- Imagen de fondo ---------- */
-
-/* Los presentadores arriba, fundiéndose con el negro de la página */
 .background {
   position: absolute;
   top: 0;
@@ -243,7 +210,6 @@ a:active {
   object-position: 50% 58%;
 }
 
-/* En podcast y episodio las cajas tapan el centro: se ve solo la playa y más suave */
 .background--soft {
   height: 320px;
   opacity: 0.4;
@@ -252,9 +218,6 @@ a:active {
 .background--soft .background__image {
   object-position: 50% 12%;
 }
-
-
-/* ---------- Botón de volver ---------- */
 
 .back-link {
   display: inline-flex;
@@ -293,16 +256,12 @@ a:active {
   transform: translateX(-4px);
 }
 
-
-/* ---------- Insignia y buscador ---------- */
-
-/* Barra con fondo de cristal para que se lea encima de la imagen */
 .toolbar {
   display: flex;
   align-items: center;
   gap: 0.6rem;
   width: fit-content;
-  /* El borde derecho cuadra con el final del menú de la cabecera, también en pantallas anchas */
+
   margin: 0 min(calc(54px + 1.1rem), calc(702px + 1.1rem - 50vw)) 15rem auto;
   padding: 0.5rem;
   background-color: rgba(12, 12, 15, 0.65);
@@ -325,7 +284,6 @@ a:active {
   position: relative;
 }
 
-/* Lupa dibujada con CSS: un círculo y un mango inclinado */
 .search-box::before,
 .search-box::after {
   content: "";
@@ -396,18 +354,12 @@ a:active {
   background-color: var(--surface-light);
 }
 
-
-/* ---------- Cuadrícula de podcasts ---------- */
-
 .podcasts {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 6rem 1.75rem;
   padding-bottom: 2rem;
 }
-
-
-/* ---------- Tarjeta de podcast ---------- */
 
 .card__link {
   display: block;
@@ -458,7 +410,6 @@ a:active {
   font-size: 0.75rem;
 }
 
-/* La frase del tema está fuera de la tarjeta y sube al pasar el ratón */
 .card__text {
   position: absolute;
   left: 0;
@@ -514,9 +465,6 @@ a:active {
   transform: translateY(-2px) scale(0.98);
 }
 
-
-/* ---------- Barra lateral + contenido ---------- */
-
 .layout {
   display: flex;
   align-items: flex-start;
@@ -527,9 +475,6 @@ a:active {
   flex: 1;
   min-width: 0;
 }
-
-
-/* ---------- Barra lateral ---------- */
 
 .sidebar {
   flex: 0 0 280px;
@@ -544,7 +489,6 @@ a:active {
   transition: transform 0.3s;
 }
 
-/* En el detalle del episodio la imagen es un enlace a podcast.html */
 .sidebar__link {
   display: block;
   width: 170px;
@@ -590,9 +534,6 @@ a:active {
   line-height: 1.5;
 }
 
-
-/* ---------- Tabla de episodios ---------- */
-
 .episodes-count {
   display: flex;
   align-items: center;
@@ -606,7 +547,6 @@ a:active {
   font-size: 1.9rem;
 }
 
-/* Accesos directos a cada tema, en una fila con scroll */
 .themes {
   display: flex;
   gap: 0.4rem;
@@ -639,7 +579,6 @@ a:active {
   transform: scale(0.95);
 }
 
-/* La tabla tiene su propio scroll para que la página no sea eterna */
 .table-box {
   min-height: 20rem;
   max-height: calc(100vh - 17rem);
@@ -678,7 +617,6 @@ a:active {
   white-space: nowrap;
 }
 
-/* Cada tema es un tbody: el enlace de la tarjeta lleva hasta él */
 .table tbody {
   scroll-margin-top: 3rem;
 }
@@ -722,7 +660,6 @@ a:active {
   font-weight: 500;
 }
 
-/* Icono de YouTube dibujado con CSS */
 .table__youtube {
   display: inline-block;
   position: relative;
@@ -758,9 +695,6 @@ a:active {
   transform: scale(0.95);
 }
 
-
-/* ---------- Detalle del episodio ---------- */
-
 .episode {
   padding: 1.5rem 2rem;
 }
@@ -793,7 +727,6 @@ a:active {
   list-style: none;
 }
 
-/* Los enlaces dentro de un texto van subrayados para distinguirlos */
 .sidebar__text a,
 .episode__description a {
   text-decoration: underline;
@@ -824,7 +757,6 @@ a:active {
   font-weight: 600;
 }
 
-/* Botón para ver el episodio entero en YouTube */
 .episode__youtube {
   display: inline-flex;
   align-items: center;
@@ -881,9 +813,6 @@ a:active {
   box-shadow: 0 0 8px rgba(255, 159, 28, 0.6);
 }
 
-
-/* ---------- Pie de página ---------- */
-
 .footer {
   padding: 2.5rem 2.5rem 1.5rem;
   background-color: rgba(12, 12, 15, 0.85);
@@ -935,10 +864,6 @@ a:active {
   font-size: 0.85rem;
 }
 
-
-/* ---------- Animaciones: fondo ---------- */
-
-/* La imagen de los presentadores se acerca muy despacio */
 .background__image {
   animation: background-zoom 30s ease-in-out infinite alternate;
 }
@@ -949,7 +874,6 @@ a:active {
   }
 }
 
-/* Resplandor naranja que se mueve despacio */
 body::before {
   content: "";
   position: fixed;
@@ -964,7 +888,6 @@ body::before {
   animation: glow-move 18s ease-in-out infinite alternate;
 }
 
-/* Brasas que suben, como en las miniaturas del canal */
 body::after {
   content: "";
   position: fixed;
@@ -1000,10 +923,6 @@ body::after {
   }
 }
 
-
-/* ---------- Animaciones: cabecera ---------- */
-
-/* Barras de ecualizador */
 .equalizer {
   display: inline-flex;
   align-items: flex-end;
@@ -1044,7 +963,6 @@ body::after {
   }
 }
 
-/* Brillo que recorre el título */
 .header__name {
   background-image: linear-gradient(100deg, var(--mango) 35%, var(--mango-shine) 50%, var(--mango) 65%);
   background-size: 250% 100%;
@@ -1071,7 +989,6 @@ body::after {
   }
 }
 
-/* Luz que se mueve por la línea de la cabecera */
 .header::after {
   content: "";
   position: absolute;
@@ -1094,9 +1011,6 @@ body::after {
   }
 }
 
-/* ---------- Animaciones: portada ---------- */
-
-/* Las tarjetas suben al entrar en pantalla mientras bajas (solo se mueven, no se ocultan) */
 .card {
   animation: card-rise linear both;
   animation-timeline: view();
@@ -1112,7 +1026,6 @@ body::after {
   }
 }
 
-/* Las imágenes entran girando al cargar, columna a columna */
 .card__image {
   animation: image-pop 0.6s ease-out backwards;
 }
@@ -1141,7 +1054,6 @@ body::after {
   }
 }
 
-/* Anillo que gira alrededor de la imagen */
 .card__link::before {
   content: "";
   position: absolute;
@@ -1163,7 +1075,6 @@ body::after {
   animation: spin 1.6s linear infinite;
 }
 
-/* Reflejo que cruza la tarjeta */
 .card__body::before {
   content: "";
   position: absolute;
@@ -1181,10 +1092,6 @@ body::after {
   transition: transform 0.7s;
 }
 
-
-/* ---------- Animaciones: podcast y episodio ---------- */
-
-/* La barra lateral y el contenido entran al cargar */
 .sidebar {
   animation: slide-right 0.5s ease-out backwards;
 }
@@ -1205,7 +1112,6 @@ body::after {
   }
 }
 
-/* El logo brilla despacio */
 .sidebar__image {
   animation: logo-glow 3.5s ease-in-out infinite alternate;
 }
@@ -1219,7 +1125,6 @@ body::after {
   }
 }
 
-/* Línea que crece debajo de "Episodes" */
 .episodes-count {
   position: relative;
   overflow: hidden;
@@ -1243,7 +1148,6 @@ body::after {
   }
 }
 
-/* La tabla se desliza hasta el tema elegido y este parpadea */
 .table-box {
   scroll-behavior: smooth;
 }
@@ -1265,7 +1169,6 @@ body::after {
   }
 }
 
-/* El ecualizador del reproductor solo se mueve al usarlo */
 .episode__label .equalizer {
   height: 16px;
 }
@@ -1279,14 +1182,10 @@ body::after {
   animation-play-state: running;
 }
 
-
-/* ---------- Transiciones entre páginas ---------- */
-
 @view-transition {
   navigation: auto;
 }
 
-/* La cabecera, el fondo y el logo se quedan quietos mientras cambia el resto */
 .header {
   view-transition-name: header;
 }
@@ -1299,17 +1198,12 @@ body::after {
   view-transition-name: logo;
 }
 
-
-/* ---------- Responsive ---------- */
-
-/* Tablet: la cuadrícula pasa a 2 columnas */
 @media (max-width: 1100px) {
   .podcasts {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-/* La barra lateral se apila encima del contenido */
 @media (max-width: 900px) {
   .layout {
     flex-direction: column;
@@ -1326,7 +1220,6 @@ body::after {
   }
 }
 
-/* Móvil: la cuadrícula pasa a 1 columna */
 @media (max-width: 640px) {
   .header {
     padding: 0.75rem 1rem;
@@ -1393,7 +1286,6 @@ body::after {
     row-gap: 4.5rem;
   }
 
-  /* Tarjetas más compactas para que la portada no sea tan larga */
   .card__image {
     top: -55px;
     width: 110px;
@@ -1424,7 +1316,6 @@ body::after {
     font-size: 1.8rem;
   }
 
-  /* Cada fila de la tabla ocupa dos líneas: el título y debajo la fecha y la duración */
   .table,
   .table thead,
   .table tbody {
@@ -1463,7 +1354,6 @@ body::after {
   }
 }
 
-/* En pantallas táctiles no hay ratón: la frase del tema se ve siempre */
 @media (hover: none) {
   .card__body {
     padding-bottom: 1rem;
@@ -1486,10 +1376,6 @@ body::after {
   }
 }
 
-
-/* ---------- Movimiento reducido ---------- */
-
-/* Quien pide menos movimiento en su sistema no ve las animaciones */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
