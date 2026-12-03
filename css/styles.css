@@ -1,0 +1,1512 @@
+/* =========================================================
+   Podcaster - Black Mango
+   Hoja de estilos principal
+   Autor: Daniel Chaves Domínguez (2º DAW)
+   ========================================================= */
+
+
+/* ---------- Variables ---------- */
+
+:root {
+  color-scheme: dark;
+
+  --black: #0c0c0f;
+  --surface: #17171c;
+  --surface-light: #212128;
+  --mango: #ff9f1c;
+  --mango-light: #ffc247;
+  --mango-dark: #f26b21;
+  --mango-shine: #fff3d1;
+  --text: #f6f1e9;
+  --muted: #aaa49c;
+  --line: #2e2e36;
+  --youtube: #cc1a12;
+
+  --font-title: 'Bebas Neue', 'Arial Narrow', Arial, sans-serif;
+  --font-text: 'Montserrat', Arial, sans-serif;
+
+  --radius: 14px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Al saltar a un tema solo se mueve la tabla: la página no baja y se siguen viendo el botón de volver y "Episodes" */
+html {
+  scroll-padding-top: 20rem;
+}
+
+body {
+  background-color: var(--black);
+  color: var(--text);
+  font-family: var(--font-text);
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--mango);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: var(--mango-light);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--mango-light);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+a:active {
+  color: var(--mango-dark);
+}
+
+/* Oculta un texto a la vista, pero lo sigue leyendo un lector de pantalla */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Tipografía común de los títulos */
+.header__title,
+.footer__title,
+.card__title,
+.sidebar__title,
+.episodes-count__title,
+.table__theme,
+.episode__title {
+  font-family: var(--font-title);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+}
+
+/* Cajas con el mismo fondo, borde y sombra */
+.card__body,
+.sidebar,
+.episodes-count,
+.table-box,
+.episode {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+
+/* ---------- Cabecera ---------- */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: 1rem 2.5rem;
+  background-color: rgba(12, 12, 15, 0.72);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+}
+
+.header__title {
+  font-size: 2.4rem;
+}
+
+.header__link {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+
+/* ---------- Menú de navegación ---------- */
+
+.nav {
+  margin-left: auto;
+  margin-right: 1.5rem;
+}
+
+.nav__list {
+  display: flex;
+  gap: 0.4rem;
+  list-style: none;
+}
+
+.nav__link {
+  display: block;
+  padding: 0.45rem 1.1rem;
+  border-radius: 20px;
+  color: var(--text);
+  font-size: 1.05rem;
+  font-weight: 600;
+  transition: color 0.2s, background-color 0.2s, transform 0.2s;
+}
+
+.nav__link:hover {
+  background-color: var(--surface-light);
+}
+
+.nav__link:focus-visible {
+  border-radius: 20px;
+}
+
+.nav__link:active {
+  transform: scale(0.95);
+}
+
+/* La página en la que estás se marca en naranja */
+.nav__link[aria-current="page"] {
+  background-color: rgba(255, 159, 28, 0.12);
+  color: var(--mango);
+}
+
+
+/* ---------- Indicador de carga ---------- */
+
+.loader {
+  width: 30px;
+  height: 30px;
+  border: 3px solid var(--line);
+  border-top-color: var(--mango);
+  border-radius: 50%;
+  animation-name: spin, loader-fade;
+  animation-duration: 0.6s, 0.3s;
+  animation-delay: 0s, 0.9s;
+  animation-iteration-count: 2, 1;
+  animation-timing-function: linear, ease-out;
+  animation-fill-mode: forwards;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes loader-fade {
+  to {
+    opacity: 0;
+  }
+}
+
+
+/* ---------- Contenido principal ---------- */
+
+.main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.5rem 2.5rem 2rem;
+}
+
+
+/* ---------- Imagen de fondo ---------- */
+
+/* Los presentadores arriba, fundiéndose con el negro de la página */
+.background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  height: 470px;
+  overflow: hidden;
+  opacity: 0.62;
+  -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent);
+  mask-image: linear-gradient(to bottom, black 40%, transparent);
+}
+
+.background__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 58%;
+}
+
+/* En podcast y episodio las cajas tapan el centro: se ve solo la playa y más suave */
+.background--soft {
+  height: 320px;
+  opacity: 0.4;
+}
+
+.background--soft .background__image {
+  object-position: 50% 12%;
+}
+
+
+/* ---------- Botón de volver ---------- */
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  padding: 0.45rem 1rem;
+  background-color: var(--surface);
+  border: 1px solid var(--mango);
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.back-link:hover,
+.back-link:focus-visible {
+  background-color: var(--mango);
+  color: var(--black);
+}
+
+.back-link:focus-visible {
+  border-radius: 20px;
+}
+
+.back-link:active {
+  color: var(--black);
+  transform: scale(0.96);
+}
+
+.back-link__arrow {
+  transition: transform 0.2s;
+}
+
+.back-link:hover .back-link__arrow {
+  transform: translateX(-4px);
+}
+
+
+/* ---------- Insignia y buscador ---------- */
+
+/* Barra con fondo de cristal para que se lea encima de la imagen */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: fit-content;
+  /* El borde derecho cuadra con el final del menú de la cabecera, también en pantallas anchas */
+  margin: 0 min(calc(54px + 1.1rem), calc(702px + 1.1rem - 50vw)) 15rem auto;
+  padding: 0.5rem;
+  background-color: rgba(12, 12, 15, 0.65);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  backdrop-filter: blur(8px);
+}
+
+.badge {
+  padding: 0.25rem 0.8rem;
+  background-color: var(--mango);
+  color: var(--black);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.search-box {
+  position: relative;
+}
+
+/* Lupa dibujada con CSS: un círculo y un mango inclinado */
+.search-box::before,
+.search-box::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  pointer-events: none;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.search-box::before {
+  left: 0.9rem;
+  width: 12px;
+  height: 12px;
+  margin-top: -8px;
+  border: 2px solid var(--muted);
+  border-radius: 50%;
+}
+
+.search-box::after {
+  left: calc(0.9rem + 10px);
+  width: 7px;
+  height: 2px;
+  margin-top: 4px;
+  background-color: var(--muted);
+  transform: rotate(45deg);
+}
+
+.search-box:focus-within::before {
+  border-color: var(--mango);
+}
+
+.search-box:focus-within::after {
+  background-color: var(--mango);
+}
+
+.search {
+  width: 260px;
+  padding: 0.6rem 1rem 0.6rem 2.5rem;
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-family: var(--font-text);
+  font-size: 0.9rem;
+  transition: width 0.3s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.search::placeholder {
+  color: var(--muted);
+}
+
+.search:hover {
+  border-color: var(--mango-dark);
+}
+
+.search:focus {
+  width: 320px;
+  border-color: var(--mango);
+  box-shadow: 0 0 14px rgba(255, 159, 28, 0.35);
+}
+
+.search:focus-visible {
+  outline: 2px solid var(--mango-light);
+  outline-offset: 2px;
+}
+
+.search:active {
+  background-color: var(--surface-light);
+}
+
+
+/* ---------- Cuadrícula de podcasts ---------- */
+
+.podcasts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6rem 1.75rem;
+  padding-bottom: 2rem;
+}
+
+
+/* ---------- Tarjeta de podcast ---------- */
+
+.card__link {
+  display: block;
+  position: relative;
+  height: 100%;
+  transition: transform 0.3s;
+}
+
+.card__link:focus-visible,
+.sidebar__link:focus-visible {
+  border-radius: var(--radius);
+}
+
+.card__image {
+  position: absolute;
+  top: -70px;
+  left: 50%;
+  z-index: 2;
+  width: 140px;
+  height: 140px;
+  margin-left: -70px;
+  border: 4px solid var(--black);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--mango);
+  object-fit: cover;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card__body {
+  position: relative;
+  height: 100%;
+  padding: 5.25rem 1rem 2.75rem;
+  overflow: hidden;
+  text-align: center;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.card__title {
+  color: var(--text);
+  font-size: 1.7rem;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+
+.card__author {
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+/* La frase del tema está fuera de la tarjeta y sube al pasar el ratón */
+.card__text {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.5rem 0.9rem;
+  background-image: linear-gradient(90deg, var(--mango), var(--mango-dark));
+  color: var(--black);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.35;
+  transform: translateY(100%);
+  transition: transform 0.3s;
+}
+
+.card__count {
+  display: block;
+  margin-bottom: 0.1rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.card__link:hover,
+.card__link:focus-visible {
+  transform: translateY(-8px);
+}
+
+.card__link:hover .card__image,
+.card__link:focus-visible .card__image {
+  transform: scale(1.08) rotate(-3deg);
+  box-shadow: 0 0 0 2px var(--mango-light), 0 0 30px rgba(255, 159, 28, 0.6);
+}
+
+.card__link:hover .card__body,
+.card__link:focus-visible .card__body {
+  border-color: var(--mango);
+  box-shadow: 0 14px 34px rgba(255, 159, 28, 0.18);
+}
+
+.card__link:hover .card__title,
+.card__link:focus-visible .card__title {
+  color: var(--mango);
+}
+
+.card__link:hover .card__text,
+.card__link:focus-visible .card__text {
+  transform: translateY(0);
+}
+
+.card__link:active {
+  transform: translateY(-2px) scale(0.98);
+}
+
+
+/* ---------- Barra lateral + contenido ---------- */
+
+.layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+
+/* ---------- Barra lateral ---------- */
+
+.sidebar {
+  flex: 0 0 280px;
+  padding: 1.1rem 1.25rem;
+}
+
+.sidebar__image {
+  width: 170px;
+  height: 170px;
+  margin: 0 auto;
+  border-radius: var(--radius);
+  transition: transform 0.3s;
+}
+
+/* En el detalle del episodio la imagen es un enlace a podcast.html */
+.sidebar__link {
+  display: block;
+  width: 170px;
+  margin: 0 auto;
+}
+
+.sidebar__link:hover .sidebar__image,
+.sidebar__link:focus-visible .sidebar__image {
+  transform: scale(1.04);
+}
+
+.sidebar__link:active .sidebar__image {
+  transform: scale(0.98);
+}
+
+.sidebar__block {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.sidebar__title {
+  font-size: 2rem;
+}
+
+.sidebar__author {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.sidebar__label {
+  margin-bottom: 0.4rem;
+  color: var(--mango);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.sidebar__text {
+  margin-bottom: 0.5rem;
+  font-size: 0.82rem;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+
+/* ---------- Tabla de episodios ---------- */
+
+.episodes-count {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1rem;
+  padding: 0.7rem 1.25rem;
+}
+
+.episodes-count__title {
+  flex: none;
+  font-size: 1.9rem;
+}
+
+/* Accesos directos a cada tema, en una fila con scroll */
+.themes {
+  display: flex;
+  gap: 0.4rem;
+  padding-bottom: 0.35rem;
+  overflow-x: auto;
+  scrollbar-color: var(--mango) transparent;
+  scrollbar-width: thin;
+}
+
+.themes__link {
+  flex: none;
+  padding: 0.15rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--text);
+  font-size: 0.75rem;
+  transition: border-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.themes__link:hover {
+  border-color: var(--mango);
+}
+
+.themes__link:focus-visible {
+  outline-offset: -2px;
+  border-radius: 14px;
+}
+
+.themes__link:active {
+  transform: scale(0.95);
+}
+
+/* La tabla tiene su propio scroll para que la página no sea eterna */
+.table-box {
+  min-height: 20rem;
+  max-height: calc(100vh - 17rem);
+  overflow-y: auto;
+  scrollbar-color: var(--mango) var(--surface);
+  scrollbar-width: thin;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.88rem;
+}
+
+.table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 0.75rem 1rem;
+  background-color: var(--surface-light);
+  border-bottom: 2px solid var(--mango);
+  color: var(--mango);
+  text-align: left;
+}
+
+.table td {
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  vertical-align: bottom;
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.table td + td {
+  white-space: nowrap;
+}
+
+/* Cada tema es un tbody: el enlace de la tarjeta lleva hasta él */
+.table tbody {
+  scroll-margin-top: 3rem;
+}
+
+.table tbody tr:first-child td {
+  padding-top: 1.1rem;
+}
+
+.table tbody:target td {
+  background-color: rgba(255, 159, 28, 0.1);
+}
+
+.table tr:hover td {
+  background-color: var(--surface-light);
+}
+
+.table tr:hover td:first-child {
+  box-shadow: inset 3px 0 0 var(--mango);
+}
+
+.table__theme {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--mango);
+  font-size: 1.4rem;
+  text-transform: uppercase;
+}
+
+.table__count {
+  margin-left: 0.4rem;
+  color: var(--muted);
+  font-family: var(--font-text);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.table__link {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* Icono de YouTube dibujado con CSS */
+.table__youtube {
+  display: inline-block;
+  position: relative;
+  width: 22px;
+  height: 16px;
+  margin-right: 0.5rem;
+  background-color: var(--line);
+  border-radius: 4px;
+  vertical-align: -3px;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.table__youtube::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 8px;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 7px solid var(--text);
+}
+
+.table tr:hover .table__youtube,
+.table__youtube:focus-visible {
+  background-color: var(--youtube);
+}
+
+.table__youtube:hover {
+  transform: scale(1.2);
+}
+
+.table__youtube:active {
+  transform: scale(0.95);
+}
+
+
+/* ---------- Detalle del episodio ---------- */
+
+.episode {
+  padding: 1.5rem 2rem;
+}
+
+.episode__title {
+  font-size: 2rem;
+}
+
+.episode__meta {
+  margin: 0.3rem 0 0.9rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.episode__description p,
+.episode__chapters {
+  margin-bottom: 0.7rem;
+  font-size: 0.95rem;
+}
+
+.episode__description strong {
+  color: var(--mango-light);
+  font-weight: 600;
+}
+
+.episode__chapters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.4rem;
+  list-style: none;
+}
+
+/* Los enlaces dentro de un texto van subrayados para distinguirlos */
+.sidebar__text a,
+.episode__description a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.episode__player {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.episode__player-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  margin-bottom: 0.7rem;
+}
+
+.episode__label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Botón para ver el episodio entero en YouTube */
+.episode__youtube {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 1rem;
+  background-color: var(--youtube);
+  border-radius: 20px;
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.episode__youtube::before {
+  content: "";
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 8px solid currentColor;
+}
+
+.episode__youtube:hover,
+.episode__youtube:focus-visible {
+  color: var(--text);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(204, 26, 18, 0.5);
+}
+
+.episode__youtube:focus-visible {
+  border-radius: 20px;
+}
+
+.episode__youtube:active {
+  color: var(--text);
+  transform: scale(0.97);
+}
+
+.episode__audio {
+  display: block;
+  width: 100%;
+  border-radius: 30px;
+  transition: box-shadow 0.3s;
+}
+
+.episode__audio:hover {
+  box-shadow: 0 0 18px rgba(255, 159, 28, 0.4);
+}
+
+.episode__audio:focus-visible {
+  outline: 2px solid var(--mango-light);
+  outline-offset: 3px;
+}
+
+.episode__audio:active {
+  box-shadow: 0 0 8px rgba(255, 159, 28, 0.6);
+}
+
+
+/* ---------- Pie de página ---------- */
+
+.footer {
+  padding: 2.5rem 2.5rem 1.5rem;
+  background-color: rgba(12, 12, 15, 0.85);
+  border-top: 1px solid var(--line);
+}
+
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2rem;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.footer__brand {
+  max-width: 380px;
+}
+
+.footer__title {
+  color: var(--mango);
+  font-size: 2rem;
+}
+
+.footer__text {
+  margin-top: 0.4rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.footer__heading {
+  margin-bottom: 0.6rem;
+  color: var(--mango);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.footer__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  list-style: none;
+}
+
+.footer__link {
+  color: var(--text);
+  font-size: 0.85rem;
+}
+
+
+/* ---------- Animaciones: fondo ---------- */
+
+/* La imagen de los presentadores se acerca muy despacio */
+.background__image {
+  animation: background-zoom 30s ease-in-out infinite alternate;
+}
+
+@keyframes background-zoom {
+  to {
+    transform: scale(1.06);
+  }
+}
+
+/* Resplandor naranja que se mueve despacio */
+body::before {
+  content: "";
+  position: fixed;
+  top: -20%;
+  left: -20%;
+  z-index: -1;
+  width: 140%;
+  height: 140%;
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(255, 159, 28, 0.13), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(242, 107, 33, 0.11), transparent 40%);
+  animation: glow-move 18s ease-in-out infinite alternate;
+}
+
+/* Brasas que suben, como en las miniaturas del canal */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  height: calc(100% + 500px);
+  background-image:
+    radial-gradient(2px 2px at 12% 18%, var(--mango-light), transparent),
+    radial-gradient(1.5px 1.5px at 30% 72%, var(--mango), transparent),
+    radial-gradient(2px 2px at 48% 40%, var(--mango-dark), transparent),
+    radial-gradient(1.5px 1.5px at 66% 88%, var(--mango-light), transparent),
+    radial-gradient(2px 2px at 82% 30%, var(--mango), transparent),
+    radial-gradient(1.5px 1.5px at 94% 60%, var(--mango-dark), transparent);
+  background-size: 700px 500px;
+  opacity: 0.6;
+  animation: embers 30s linear infinite;
+}
+
+@keyframes glow-move {
+  from {
+    transform: translate(-6%, -4%) scale(1);
+  }
+  to {
+    transform: translate(6%, 5%) scale(1.15);
+  }
+}
+
+@keyframes embers {
+  to {
+    transform: translateY(-500px);
+  }
+}
+
+
+/* ---------- Animaciones: cabecera ---------- */
+
+/* Barras de ecualizador */
+.equalizer {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 26px;
+}
+
+.equalizer__bar {
+  width: 4px;
+  height: 100%;
+  background-color: var(--mango);
+  border-radius: 2px;
+  transform-origin: bottom;
+  animation: equalizer 1s ease-in-out infinite alternate;
+}
+
+.equalizer__bar:nth-child(2) {
+  animation-duration: 0.8s;
+  animation-delay: -0.4s;
+}
+
+.equalizer__bar:nth-child(3) {
+  animation-duration: 1.1s;
+  animation-delay: -0.7s;
+}
+
+.equalizer__bar:nth-child(4) {
+  animation-duration: 0.9s;
+  animation-delay: -0.2s;
+}
+
+@keyframes equalizer {
+  from {
+    transform: scaleY(0.25);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* Brillo que recorre el título */
+.header__name {
+  background-image: linear-gradient(100deg, var(--mango) 35%, var(--mango-shine) 50%, var(--mango) 65%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 5s linear infinite;
+}
+
+.header__link:hover .header__name {
+  color: var(--mango-light);
+}
+
+.header__link:active .header__name {
+  color: var(--mango-dark);
+}
+
+@keyframes shine {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -120% 0;
+  }
+}
+
+/* Luz que se mueve por la línea de la cabecera */
+.header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 1px;
+  background-image: linear-gradient(90deg, transparent, var(--mango), var(--mango-light), transparent);
+  background-repeat: no-repeat;
+  background-size: 30% 100%;
+  animation: line-move 7s ease-in-out infinite alternate;
+}
+
+@keyframes line-move {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 100% 0;
+  }
+}
+
+/* ---------- Animaciones: portada ---------- */
+
+/* Las tarjetas suben al entrar en pantalla mientras bajas (solo se mueven, no se ocultan) */
+.card {
+  animation: card-rise linear both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 60%;
+}
+
+@keyframes card-rise {
+  from {
+    transform: translateY(50px) scale(0.92);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* Las imágenes entran girando al cargar, columna a columna */
+.card__image {
+  animation: image-pop 0.6s ease-out backwards;
+}
+
+.card:nth-of-type(4n + 2) .card__image {
+  animation-delay: 0.08s;
+}
+
+.card:nth-of-type(4n + 3) .card__image {
+  animation-delay: 0.16s;
+}
+
+.card:nth-of-type(4n) .card__image {
+  animation-delay: 0.24s;
+}
+
+@keyframes image-pop {
+  from {
+    transform: scale(0.7) rotate(-25deg);
+  }
+  70% {
+    transform: scale(1.08) rotate(3deg);
+  }
+  to {
+    transform: scale(1) rotate(0);
+  }
+}
+
+/* Anillo que gira alrededor de la imagen */
+.card__link::before {
+  content: "";
+  position: absolute;
+  top: -82px;
+  left: 50%;
+  z-index: 1;
+  width: 164px;
+  height: 164px;
+  margin-left: -82px;
+  background-image: conic-gradient(var(--mango-light), var(--mango-dark), transparent, var(--mango-light));
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.card__link:hover::before,
+.card__link:focus-visible::before {
+  opacity: 1;
+  animation: spin 1.6s linear infinite;
+}
+
+/* Reflejo que cruza la tarjeta */
+.card__body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 100%;
+  background-image: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+  transform: translateX(-150%) skewX(-20deg);
+}
+
+.card__link:hover .card__body::before,
+.card__link:focus-visible .card__body::before {
+  transform: translateX(350%) skewX(-20deg);
+  transition: transform 0.7s;
+}
+
+
+/* ---------- Animaciones: podcast y episodio ---------- */
+
+/* La barra lateral y el contenido entran al cargar */
+.sidebar {
+  animation: slide-right 0.5s ease-out backwards;
+}
+
+.content {
+  animation: slide-up 0.5s ease-out backwards;
+}
+
+@keyframes slide-right {
+  from {
+    transform: translateX(-24px);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(24px);
+  }
+}
+
+/* El logo brilla despacio */
+.sidebar__image {
+  animation: logo-glow 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes logo-glow {
+  from {
+    box-shadow: 0 0 14px rgba(255, 159, 28, 0.2);
+  }
+  to {
+    box-shadow: 0 0 34px rgba(255, 159, 28, 0.55);
+  }
+}
+
+/* Línea que crece debajo de "Episodes" */
+.episodes-count {
+  position: relative;
+  overflow: hidden;
+}
+
+.episodes-count::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background-image: linear-gradient(90deg, var(--mango-light), var(--mango-dark), transparent);
+  transform-origin: left;
+  animation: line-grow 1s ease-out 0.2s backwards;
+}
+
+@keyframes line-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* La tabla se desliza hasta el tema elegido y este parpadea */
+.table-box {
+  scroll-behavior: smooth;
+}
+
+.table tbody:target td {
+  animation: target-flash 1s ease-out 2;
+}
+
+.table tbody:target .table__theme {
+  animation: slide-right 0.6s ease-out;
+}
+
+@keyframes target-flash {
+  from {
+    background-color: rgba(255, 159, 28, 0.2);
+  }
+  to {
+    background-color: rgba(255, 159, 28, 0.1);
+  }
+}
+
+/* El ecualizador del reproductor solo se mueve al usarlo */
+.episode__label .equalizer {
+  height: 16px;
+}
+
+.episode__label .equalizer__bar {
+  animation-play-state: paused;
+}
+
+.episode__player:hover .equalizer__bar,
+.episode__player:focus-within .equalizer__bar {
+  animation-play-state: running;
+}
+
+
+/* ---------- Transiciones entre páginas ---------- */
+
+@view-transition {
+  navigation: auto;
+}
+
+/* La cabecera, el fondo y el logo se quedan quietos mientras cambia el resto */
+.header {
+  view-transition-name: header;
+}
+
+.background {
+  view-transition-name: background;
+}
+
+.sidebar__image {
+  view-transition-name: logo;
+}
+
+
+/* ---------- Responsive ---------- */
+
+/* Tablet: la cuadrícula pasa a 2 columnas */
+@media (max-width: 1100px) {
+  .podcasts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* La barra lateral se apila encima del contenido */
+@media (max-width: 900px) {
+  .layout {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sidebar,
+  .content {
+    flex: none;
+  }
+
+  .table-box {
+    max-height: 75vh;
+  }
+}
+
+/* Móvil: la cuadrícula pasa a 1 columna */
+@media (max-width: 640px) {
+  .header {
+    padding: 0.75rem 1rem;
+  }
+
+  .header__title {
+    font-size: 2rem;
+  }
+
+  .header {
+    flex-wrap: wrap;
+  }
+
+  .nav {
+    order: 3;
+    width: 100%;
+    margin: 0.5rem 0 0;
+  }
+
+  .nav__list {
+    justify-content: space-between;
+  }
+
+  .nav__link {
+    padding: 0.35rem 0.7rem;
+    font-size: 0.9rem;
+  }
+
+  .footer {
+    padding: 2rem 1rem 1.25rem;
+  }
+
+  .main {
+    padding: 1rem 1rem 3rem;
+  }
+
+  .background {
+    height: 340px;
+  }
+
+  .toolbar {
+    width: auto;
+    margin: 0 0 11rem;
+  }
+
+  .search-box {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .episodes-count {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  .search,
+  .search:focus {
+    width: 100%;
+  }
+
+  .podcasts {
+    grid-template-columns: 1fr;
+    row-gap: 4.5rem;
+  }
+
+  /* Tarjetas más compactas para que la portada no sea tan larga */
+  .card__image {
+    top: -55px;
+    width: 110px;
+    height: 110px;
+    margin-left: -55px;
+  }
+
+  .card__link::before {
+    top: -67px;
+    width: 134px;
+    height: 134px;
+    margin-left: -67px;
+  }
+
+  .card__body {
+    padding-top: 4.1rem;
+  }
+
+  .card__title {
+    font-size: 1.5rem;
+  }
+
+  .episode {
+    padding: 1.25rem;
+  }
+
+  .episode__title {
+    font-size: 1.8rem;
+  }
+
+  /* Cada fila de la tabla ocupa dos líneas: el título y debajo la fecha y la duración */
+  .table,
+  .table thead,
+  .table tbody {
+    display: block;
+  }
+
+  .table thead {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+
+  .table thead tr {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+  }
+
+  .table tbody tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+
+  .table th {
+    position: static;
+  }
+
+  .table td:first-child {
+    grid-column: 1 / 3;
+    padding-bottom: 0.2rem;
+    border-bottom: none;
+  }
+
+  .table tbody tr:first-child td + td,
+  .table td + td {
+    padding-top: 0;
+  }
+}
+
+/* En pantallas táctiles no hay ratón: la frase del tema se ve siempre */
+@media (hover: none) {
+  .card__body {
+    padding-bottom: 1rem;
+  }
+
+  .card__text {
+    position: static;
+    margin-top: 0.6rem;
+    padding: 0;
+    background-image: none;
+    color: var(--muted);
+    font-weight: 500;
+    transform: none;
+  }
+
+  .card__count {
+    display: inline;
+    margin-right: 0.3rem;
+    color: var(--mango);
+  }
+}
+
+
+/* ---------- Movimiento reducido ---------- */
+
+/* Quien pide menos movimiento en su sistema no ve las animaciones */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .loader {
+    animation: loader-fade 0.3s ease-out 0.9s forwards !important;
+  }
+
+  .table-box {
+    scroll-behavior: auto;
+  }
+
+  @view-transition {
+    navigation: none;
+  }
+}
