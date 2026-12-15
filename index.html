@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Podcaster: todos los episodios del podcast Black Mango separados por temáticas.">
+  <meta name="description" content="Black Mango: todos los episodios del podcast de historia, crímenes y aventuras, separados por temáticas.">
   <meta name="author" content="Daniel Chaves Domínguez">
-  <title>Podcaster</title>
+  <title>Black Mango</title>
 
   <link rel="icon" type="image/png" href="https://res.cloudinary.com/duzljw2pp/image/upload/v1793879685/favicon_mznzfg.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <script src="js/buscador.js" defer></script>
 </head>
 <body>
 
@@ -28,248 +29,246 @@
           <span class="equalizer__bar"></span>
           <span class="equalizer__bar"></span>
         </span>
-        <span class="header__name">Podcaster</span>
+        <span class="header__name">Black Mango</span>
       </a>
     </h1>
     <nav class="nav" aria-label="Principal">
       <ul class="nav__list">
         <li><a href="index.html" class="nav__link" aria-current="page">Temas</a></li>
         <li><a href="podcast.html" class="nav__link">Episodios</a></li>
-        <li><a href="episode.html" class="nav__link">Episodio destacado</a></li>
       </ul>
     </nav>
-    <div class="loader" aria-hidden="true"></div>
   </header>
 
   <main class="main">
 
-    <section class="toolbar" aria-label="Filtro de podcasts">
-      <p class="badge">20 temas</p>
-      <label for="search" class="visually-hidden">Filtrar podcasts</label>
+    <section class="toolbar" aria-label="Buscador">
+      <label for="search" class="visually-hidden">Buscar un tema o un episodio</label>
       <div class="search-box">
-        <input type="search" id="search" class="search" placeholder="Filter podcasts...">
+        <input type="search" id="search" class="search" placeholder="Buscar un tema o un episodio...">
       </div>
     </section>
 
     <section class="podcasts">
       <h2 class="visually-hidden">Temas del podcast</h2>
+      <p class="search-empty" id="sin-resultados" hidden>No hay ningún tema ni episodio que coincida con tu búsqueda.</p>
 
-      <article class="card">
+      <article class="card" data-buscar="Asesinos en serie | Los criminales más perturbadores, contados caso a caso. | #113 - Asesinos en serie 5: Belle Gunness, El Granjero Asesino y BTK | #98 - Asesinos en serie 4: Jeffrey Dahmer, Zodiaco y Barbie y Ken asesinos | #77 - Asesinos en serie 3: Ed Gein, Edmund Kemper y Andréi Chikatilo | #52 - Asesinos en serie 2: Dr. Holmes, Pedrinho Matador y Luka Magnotta | #39 - Asesinos en serie 1: La secta de Jonestown, Ted Bundy y El Payaso Asesino | #11 - Halloween: Jack el Destripador, Asesino de la Baraja y muertes de los apóstoles">
         <a href="podcast.html#asesinos" class="card__link">
           <img src="https://res.cloudinary.com/duzljw2pp/image/upload/f_auto,q_auto,w_300/v1793879687/asesinos_gxprgs.jpg" alt="Hombre mayor de barba gris con una máscara en la cabeza" class="card__image" width="140" height="140">
           <div class="card__body">
             <h3 class="card__title">Asesinos en serie</h3>
-            <p class="card__author" lang="en">Author: Black Mango</p>
-            <p class="card__text"><span class="card__count">6 episodios</span> Los criminales más perturbadores, contados caso a caso.</p>
+            <p class="card__count">6 episodios</p>
+            <p class="card__text">Los criminales más perturbadores, contados caso a caso.</p>
           </div>
         </a>
       </article>
 
-      <article class="card">
+      <article class="card" data-buscar="Crímenes sin resolver | Casos reales que siguen sin respuesta años después. | #109 - Crímenes sin resolver 12: El crimen de la cabaña, Susana Ruiz y Susan Cox | #94 - Crímenes sin resolver 11: El Paso Dyatlov, Amy Fitzpatrick y Kathie Durst | #84 - Crímenes sin resolver 10: Miriam Vallejo y el crimen del pantano de Susqueda | #70 - Crímenes sin resolver 9: Paulette Gebara, el crimen de Almonte y Amy Bradley | ¿Qué pasó con Debanhi Escobar? La historia de su misteriosa muerte | #58 - Crímenes sin resolver 8: Debanhi Escobar, Marta Calvo y Lago Bodom | Susana Acebes: El misterioso y aterrador crimen manipulado | El caso Loan Peña: Un niño desaparecido en medio de una comida familiar | #50 - Crímenes sin resolver 7: Caso Loan Peña, Susana Acebes y JonBenét Ramsey | Emanuela Orlandi: El gran misterio oculto del Vaticano y su desaparición | #44 - Crímenes sin resolver 6: Emanuela Orlandi, Cristina Bergua y Evi Anna Rauter | Helena Jubany: Un puzzle sin resolver | El caso Colmenares: El caso más mediático de Colombia | #35 - Crímenes sin resolver 5: Caso Colmenares, Helena Jubany y Niño de Somosierra | Gloria Martínez: Un caso digno de la mejor película de terror | El caso Asunta: La historia real del asesinato de una niña de 12 años | #30 - Crímenes sin resolver 4: Asunta Basterra, Gloria Martínez y Caso Wanninkhof | Sheila Barrero: Un caso que debería estar resuelto | ¿Qué pasó realmente con Caroline del Valle? | #24 - Crímenes sin resolver 3: Caroline del Valle, Sheila Barrero y secuestro en Taxco | #18 - Crímenes sin resolver 2: Axel Blaze16, Marta del Castillo, Canserbero y Esther L. | #12 - Crímenes sin resolver: Axel Blaze16, Caso Alcàsser y Deborah Fernández">
         <a href="podcast.html#sin-resolver" class="card__link">
           <img src="https://res.cloudinary.com/duzljw2pp/image/upload/f_auto,q_auto,w_300/v1793879687/sin-resolver_c6wfhy.jpg" alt="Hombre con la cara cubierta de escarcha" class="card__image" width="140" height="140">
           <div class="card__body">
             <h3 class="card__title">Crímenes sin resolver</h3>
-            <p class="card__author" lang="en">Author: Black Mango</p>
-            <p class="card__text"><span class="card__count">22 episodios</span> Casos reales que siguen sin respuesta años después.</p>
+            <p class="card__count">22 episodios</p>
+            <p class="card__text">Casos reales que siguen sin respuesta años después.</p>
           </div>
         </a>
       </article>
 
-      <article class="card">
+      <article class="card" data-buscar="Crímenes imperfectos | Errores, mentiras y contradicciones que marcaron la investigación. | #116 - Crímenes imperfectos 6: Narumi Kurosaki, la tienda de yogur y Delia McInerney | #103 - Crímenes imperfectos 5: Los 4 de Idaho, la familia Romand y Pam Hupp | #90 - Crímenes imperfectos 4: Gabby Petito, Jacob Wetterling y Cari Farver | #74 - Crímenes imperfectos 3: Becky Watts y Gypsy Rose | #66 - Crímenes imperfectos 2: Skylar Neese, Tiahleigh Palmer y Grace Millane | #60 - Crímenes imperfectos: Diana Quer, Amanda Knox y Ana Páez">
         <a href="podcast.html#imperfectos" class="card__link">
           <img src="https://res.cloudinary.com/duzljw2pp/image/upload/f_auto,q_auto,w_300/v1793879686/imperfectos_fp25tb.jpg" alt="Retrato de un hombre joven mirando de frente" class="card__image" width="140" height="140">
           <div class="card__body">
             <h3 class="card__title">Crímenes imperfectos</h3>
-            <p class="card__author" lang="en">Author: Black Mango</p>
-            <p class="card__text"><span class="card__count">6 episodios</span> Errores, mentiras y contradicciones que marcaron la investigación.</p>
+            <p class="card__count">6 episodios</p>
+            <p class="card__text">Errores, mentiras y contradicciones que marcaron la investigación.</p>
           </div>
         </a>
       </article>
 
-      <article class="card">
+      <article class="card" data-buscar="Naufragios | Sobrevivir en mitad del mar cuando ya no queda barco. | #111 - Los naufragios más terribles de la historia 2: Sobrevivir a lo imposible | #69 - Los naufragios más terribles de la historia: Atrapados en el mar | #40 - La trágica historia del Titanic">
         <a href="podcast.html#naufragios" class="card__link">
           <img src="https://res.cloudinary.com/duzljw2pp/image/upload/f_auto,q_auto,w_300/v1793879686/naufragios_mala0q.jpg" alt="Marinero barbudo con cicatrices en plena tormenta" class="card__image" width="140" height="140">
           <div class="card__body">
             <h3 class="card__title">Naufragios</h3>
-            <p class="card__author" lang="en">Author: Black Mango</p>
-            <p class="card__text"><span class="card__count">3 episodios</span> Sobrevivir en mitad del mar cuando ya no queda barco.</p>
+            <p class="card__count">3 episodios</p>
+            <p class="card__text">Sobrevivir en mitad del mar cuando ya no queda barco.</p>
           </div>
         </a>
       </article>
 
-      <article class="card">
+      <article class="card" data-buscar="Catástrofes aéreas | Vuelos que acabaron en tragedia o en un milagro. | #102 - Catástrofes aéreas 5: El secuestro imposible y los niños en la cabina | #88 - Catástrofes aéreas 4: La desaparición del Vuelo 19 y la tragedia de Alaska | #75 - Catástrofes aéreas 3: El milagro de los Andes y el vuelo 447 de Air France | #55 - Catástrofes aéreas 2: Accidente de Lansa, tragedia de Überlingen y caso Boeing | #45 - Catástrofes aéreas: Malaysia Airlines y la tragedia de Japan Airlines">
         <a href="podcast.html#aereas" class="card__link">
           <img src="https://res.cloudinary.com/duzljw2pp/image/upload/f_auto,q_auto,w_300/v1793879687/aereas_edytrg.jpg" alt="Piloto con la cara cubierta por un pasamontañas" class="card__image" width="140" height="140">
           <div class="card__body">
             <h3 class="card__title">Catástrofes aéreas</h3>
-            <p class="card__author" lang="en">Author: Black Mango</p>
-            <p class="card__text"><span class="card__count">5 episodios</span> Vuelos que acabaron en tragedia o en un milagro.</p>
+            <p class="card__count">5 episodios</p>
+            <p class="card__text">Vuelos que acabaron en tragedia o en un milagro.</p>
           </div>
         </a>
       </article>
 
-      <article class="card">
+      <article class="card" data-buscar="La terrible historia | De la Prehistoria a la Inquisición: la cara más dura del pasado. | #117 - La terrible Mesopotamia: El origen de todo y los secretos de la Antigüedad | #112 - La Santa Inquisición: El terror de las brujas y los herejes | #107 - El terrible Imperio Mongol: Cómo Gengis Kan conquistó el mundo | #99 - El terrible Renacimiento: Leonardo da Vinci contra Miguel Ángel | #93 - La terrible época victoriana: El hombre al que llamaron monstruo | #89 - La terrible Prehistoria: Así era vivir hace millones de años | #82 - El horror de las guerras medievales: Violencia, hambre y muerte | #80 - Los crímenes de Franco: Fosas, torturas y desapariciones | #78 - La antigua China: Conspiraciones, secretos y castigos | #72 - El antiguo Egipto: Conspiraciones, secretos y castigos | #71 - La terrible Revolución Francesa: El horror de morir por tus ideales | #68 - La terrible Edad Media: Sobrevivir en una época llena de castigos y traición | #57 - El terrible Japón feudal: Ninjas, samuráis y secretos de una era oscura | #56 - La antigua Grecia: Filósofos, guerreros letales y placeres prohibidos | #53 - Los terribles vikingos: Guerreros, exploradores y destructores de imperios | #47 - Historias terribles 6: Hernán Cortés, conquistó un imperio y perdió todo | #42 - Los templarios: Secretos oscuros, traición y su sangrienta caída | #41 - El temible Imperio Romano | #38 - Historias terribles 5: El salvaje Oeste, secretos, leyendas y mentiras | #36 - Historias terribles 4: Cristóbal Colón, secretos, leyendas y mentiras | #34 - Historias terribles 3: Caza de brujas, secretos, leyendas y castigos | #28 - Historias terribles 1: La vida pirata, secretos, leyendas y castigos | Mao Zedong: El mayor genocida de la historia | #23 - La historia oculta de China: Un viaje a través del tiempo">
         <a href="podcast.html#historia" class="card__link">
           <img src="https://res.cloudinary.com/duzljw2pp/image/upload/f_auto,q_auto,w_300/v1793879686/historia_hdxih2.jpg" alt="Inquisidor con mitra y gesto severo" class="card__image" width="140" height="140">
           <div class="card__body">
             <h3 class="card__title">La terrible historia</h3>
-            <p class="card__author" lang="en">Author: Black Mango</p>
-            <p class="card__text"><span class="card__count">23 episodios</span> De la Prehistoria a la Inquisición: la cara más dura del pasado.</p>
+            <p class="card__count">24 episodios</p>
+            <p class="card__text">De la Prehistoria a la Inquisición: la cara más dura del pasado.</p>
           </div>
         </a>
       </article>
 
-      <article class="card">
+      <article class="card" data-buscar="Mafias | De la Yakuza a la Bratva: secretos, leyendas y castigos. | #101 - La mafia china: Las Tríadas, la sociedad criminal más secreta del mundo | #92 - La mafia mexicana: El verdadero origen de los cárteles, El Mencho y El Chapo | #85 - La mafia rusa: La terrible Bratva, secretos, leyendas y castigos | #76 - La mafia colombiana: Pablo Escobar, el verdadero origen de los narcos | #61 - La mafia inglesa: Peaky Blinders, secretos, leyendas y castigos | #49 - La Yakuza: La terrible mafia japonesa, secretos, leyendas y castigos | #32 - Historias terribles 2: La mafia italiana, secretos, leyendas y castigos">
         <a href="podcast.html#mafias" class="card__link">
           <img src="https://res.cloudinary.com/duzljw2pp/image/upload/f_auto,q_auto,w_300/v1793879685/mafias_aksha6.jpg" alt="Mafioso de rostro curtido señalando al frente" class="card__image" width="140" height="140">
           <div class="card__body">
             <h3 class="card__title">Mafias</h3>
-            <p class="card__author" lang="en">Author: Black Mango</p>
-            <p class="card__text"><span class="card__count">7 episodios</span> De la Yakuza a la Bratva: secretos, leyendas y castigos.</p>
+            <p class="card__count">7 episodios</p>
+            <p class="card__text">De la Yakuza a la Bratva: secretos, leyendas y castigos.</p>
           </div>
         </a>
       </article>
 
-      <article class="card">
+      <article class="card" data-buscar="Robos imposibles | Los golpes maestros más famosos de la historia. | #108 - Robos imposibles 4: Los ladrones más famosos de la historia | #95 - Robos imposibles 3: Los atracos más famosos de la historia | #65 - Los robos más famosos de la historia: El golpe maestro | #33 - Los robos más grandes de la historia: El robo del siglo">
         <a href="podcast.html#robos" class="card__link">
           <img src="https://res.cloudinary.com/duzljw2pp/image/upload/f_auto,q_auto,w_300/v1793879687/robos_nulnne.jpg" alt="Atracador con gorra apuntando con una pistola" class="card__image" width="140" height="140">
           <div class="card__body">
             <h3 class="card__title">Robos imposibles</h3>
-            <p class="card__author" lang="en">Author: Black Mango</p>
-            <p class="card__text"><span class="card__count">4 episodios</span> Los golpes maestros más famosos de la historia.</p>
+            <p class="card__count">4 episodios</p>
+            <p class="card__text">Los golpes maestros más famosos de la historia.</p>
           </div>
         </a>
       </article>
 
-      <article class="card">
+      <article class="card" data-buscar="Fugas imposibles | Escapar de un infierno del que nadie debía salir. | #91 - Fugas imposibles 2: Atrapados en un infierno sin salida | #51 - Las fugas más famosas de la historia: Sobrevivir en el infierno">
         <a href="podcast.html#fugas" class="card__link">
           <img src="https://res.cloudinary.com/duzljw2pp/image/upload/f_auto,q_auto,w_300/v1793879685/fugas_cdsiav.jpg" alt="Preso con una cinta en la frente y la cara herida" class="card__image" width="140" height="140">
           <div class="card__body">
             <h3 class="card__title">Fugas imposibles</h3>
-            <p class="card__author" lang="en">Author: Black Mango</p>
-            <p class="card__text"><span class="card__count">2 episodios</span> Escapar de un infierno del que nadie debía salir.</p>
+            <p class="card__count">2 episodios</p>
+            <p class="card__text">Escapar de un infierno del que nadie debía salir.</p>
           </div>
         </a>
       </article>
 
-      <article class="card">
+      <article class="card" data-buscar="Secuestros | El horror del cautiverio y el precio de seguir vivo. | #105 - Los secuestros más terribles de la historia 2: El horror del cautiverio | #86 - Los secuestros más terribles de la historia: El precio de seguir vivo">
         <a href="podcast.html#secuestros" class="card__link">
           <img src="https://res.cloudinary.com/duzljw2pp/image/upload/f_auto,q_auto,w_300/v1793879687/secuestros_gr8bgd.jpg" alt="Hombre calvo con un osito de peluche al hombro" class="card__image" width="140" height="140">
           <div class="card__body">
             <h3 class="card__title">Secuestros</h3>
-            <p class="card__author" lang="en">Author: Black Mango</p>
-            <p class="card__text"><span class="card__count">2 episodios</span> El horror del cautiverio y el precio de seguir vivo.</p>
+            <p class="card__count">2 episodios</p>
+            <p class="card__text">El horror del cautiverio y el precio de seguir vivo.</p>
           </div>
         </a>
       </article>
 
-      <article class="card">
+      <article class="card" data-buscar="Sectas | Manipulación, terror y fanatismo en historias reales. | #96 - Las peores sectas de la historia 2: Manipulación, terror y fanatismo | #43 - Sectas terribles: Historias reales que no creerías, especial Halloween | Del paraíso al infierno en la Tierra: La historia de Jonestown y Jim Jones">
         <a href="podcast.html#sectas" class="card__link">
           <img src="https://res.cloudinary.com/duzljw2pp/image/upload/f_auto,q_auto,w_300/v1793879687/sectas_i1vdbe.jpg" alt="Líder de una secta con capucha" class="card__image" width="140" height="140">
           <div class="card__body">
             <h3 class="card__title">Sectas</h3>
-            <p class="card__author" lang="en">Author: Black Mango</p>
-            <p class="card__text"><span class="card__count">3 episodios</span> Manipulación, terror y fanatismo en historias reales.</p>
+            <p class="card__count">3 episodios</p>
+            <p class="card__text">Manipulación, terror y fanatismo en historias reales.</p>
           </div>
         </a>
       </article>
 
-      <article class="card">
+      <article class="card" data-buscar="Grandes desastres | Pompeya, Chernóbil, la Peste Negra: cuando todo se derrumba. | #110 - Pompeya: La destrucción de una ciudad entera | #87 - Chernobyl: El mayor desastre nuclear de la historia | #54 - La Peste Negra: Los horrores de la plaga más mortal de la historia">
         <a href="podcast.html#desastres" class="card__link">
           <img src="https://res.cloudinary.com/duzljw2pp/image/upload/f_auto,q_auto,w_300/v1793879685/desastres_e1osgl.jpg" alt="Persona con máscara antigás y capucha amarilla" class="card__image" width="140" height="140">
           <div class="card__body">
             <h3 class="card__title">Grandes desastres</h3>
-            <p class="card__author" lang="en">Author: Black Mango</p>
-            <p class="card__text"><span class="card__count">3 episodios</span> Pompeya, Chernóbil, la Peste Negra: cuando todo se derrumba.</p>
+            <p class="card__count">3 episodios</p>
+            <p class="card__text">Pompeya, Chernóbil, la Peste Negra: cuando todo se derrumba.</p>
           </div>
         </a>
       </article>
 
-      <article class="card">
+      <article class="card" data-buscar="Mitología | Dioses y leyendas de Grecia, Japón, Egipto y muchos más. | #83 - La mitología eslava: La leyenda de la Princesa Rana, especial Navidad | #62 - Mitología china: El Rey Mono Wukong, dioses, dragones y fábulas | #48 - Mitología celta: Merlín y el Rey Arturo, dioses, leyendas y misterios | #37 - Mitología azteca: Dioses, leyendas y anécdotas | #31 - Mitología egipcia: Dioses, leyendas y anécdotas | #25 - Mitología japonesa: Dioses, leyendas y anécdotas | Zeus: El dios de los dioses, la maldición de Cronos y la Titanomaquia | Hércules: La historia real que Disney no te cuenta | #22 - Mitología griega: Dioses, leyendas y anécdotas | #17 - Mitología nórdica: Dioses, leyendas y anécdotas | #15 - Especial Navidad: La terrible historia de Santa Claus y Krampus">
         <a href="podcast.html#mitologia" class="card__link">
           <img src="https://res.cloudinary.com/duzljw2pp/image/upload/f_auto,q_auto,w_300/v1793879686/mitologia_x5qwoo.jpg" alt="Rey Mono con los ojos encendidos" class="card__image" width="140" height="140">
           <div class="card__body">
             <h3 class="card__title">Mitología</h3>
-            <p class="card__author" lang="en">Author: Black Mango</p>
-            <p class="card__text"><span class="card__count">11 episodios</span> Dioses y leyendas de Grecia, Japón, Egipto y muchos más.</p>
+            <p class="card__count">11 episodios</p>
+            <p class="card__text">Dioses y leyendas de Grecia, Japón, Egipto y muchos más.</p>
           </div>
         </a>
       </article>
 
-      <article class="card">
+      <article class="card" data-buscar="Lo paranormal | Fenómenos sin explicación, rituales prohibidos y magia negra. | #106 - Fenómenos paranormales: Misterios que nadie puede explicar | #73 - La terrible magia negra: Rituales prohibidos, brujas y maldiciones">
         <a href="podcast.html#paranormal" class="card__link">
           <img src="https://res.cloudinary.com/duzljw2pp/image/upload/f_auto,q_auto,w_300/v1793879686/paranormal_nigohy.jpg" alt="Mujer de pelo largo con lágrimas de sangre" class="card__image" width="140" height="140">
           <div class="card__body">
             <h3 class="card__title">Lo paranormal</h3>
-            <p class="card__author" lang="en">Author: Black Mango</p>
-            <p class="card__text"><span class="card__count">2 episodios</span> Fenómenos sin explicación, rituales prohibidos y magia negra.</p>
+            <p class="card__count">2 episodios</p>
+            <p class="card__text">Fenómenos sin explicación, rituales prohibidos y magia negra.</p>
           </div>
         </a>
       </article>
 
-      <article class="card">
+      <article class="card" data-buscar="Grandes misterios | Civilizaciones perdidas, ovnis y los enigmas del universo. | #115 - Tesoros perdidos: Los misterios que la historia todavía no ha resuelto | #114 - Extraterrestres y ovnis: Los casos que marcaron la historia | #104 - Civilizaciones perdidas: Los mayores misterios de la historia | Físico teórico demuestra por qué el tiempo no es el mismo para todos | #21 - Explorando el universo y sus misterios: José Edelstein y la materia oscura">
         <a href="podcast.html#misterios" class="card__link">
           <img src="https://res.cloudinary.com/duzljw2pp/image/upload/f_auto,q_auto,w_300/v1793879685/misterios_cg2n3e.jpg" alt="Explorador con la cara manchada de barro" class="card__image" width="140" height="140">
           <div class="card__body">
             <h3 class="card__title">Grandes misterios</h3>
-            <p class="card__author" lang="en">Author: Black Mango</p>
-            <p class="card__text"><span class="card__count">5 episodios</span> Civilizaciones perdidas, ovnis y los enigmas del universo.</p>
+            <p class="card__count">5 episodios</p>
+            <p class="card__text">Civilizaciones perdidas, ovnis y los enigmas del universo.</p>
           </div>
         </a>
       </article>
 
-      <article class="card">
+      <article class="card" data-buscar="Experimentos médicos | El lado oscuro de la ciencia, con casos reales. | #79 - Experimentos médicos terribles 2: Casos reales, el precio del conocimiento | #64 - Experimentos médicos terribles: El lado oscuro de la ciencia, casos reales">
         <a href="podcast.html#experimentos" class="card__link">
           <img src="https://res.cloudinary.com/duzljw2pp/image/upload/f_auto,q_auto,w_300/v1793879685/experimentos_copvck.jpg" alt="Rostro herido y cosido bajo una capucha" class="card__image" width="140" height="140">
           <div class="card__body">
             <h3 class="card__title">Experimentos médicos</h3>
-            <p class="card__author" lang="en">Author: Black Mango</p>
-            <p class="card__text"><span class="card__count">2 episodios</span> El lado oscuro de la ciencia, con casos reales.</p>
+            <p class="card__count">2 episodios</p>
+            <p class="card__text">El lado oscuro de la ciencia, con casos reales.</p>
           </div>
         </a>
       </article>
 
-      <article class="card">
+      <article class="card" data-buscar="Los secretos de Dios | La Biblia, Jesús de Nazaret y la pregunta de si existe Dios. | #97 - Los secretos de Dios: Las historias más terribles de la Biblia | #46 - ¿Existe Dios? Historias reales de quienes dijeron conocerlo | #26 - ¿Existió Jesús de Nazaret? Un sacerdote teólogo lo explica">
         <a href="podcast.html#religion" class="card__link">
           <img src="https://res.cloudinary.com/duzljw2pp/image/upload/f_auto,q_auto,w_300/v1793879686/religion_yhpwlr.jpg" alt="Anciano de larga barba blanca" class="card__image" width="140" height="140">
           <div class="card__body">
             <h3 class="card__title">Los secretos de Dios</h3>
-            <p class="card__author" lang="en">Author: Black Mango</p>
-            <p class="card__text"><span class="card__count">3 episodios</span> La Biblia, Jesús de Nazaret y la pregunta de si existe Dios.</p>
+            <p class="card__count">3 episodios</p>
+            <p class="card__text">La Biblia, Jesús de Nazaret y la pregunta de si existe Dios.</p>
           </div>
         </a>
       </article>
 
-      <article class="card">
+      <article class="card" data-buscar="Países al límite | Corea del Norte, Cuba y los lugares más peligrosos del mundo. | #81 - Los lugares más peligrosos del mundo: Jalis de la Serna y Corea del Norte | #67 - Corea del Norte desde dentro: Alejandro Cao de Benós y el comunismo real | #63 - La terrible Cuba: Fidel Castro, el horror de nacer y morir en una cárcel | #59 - La terrible Corea del Norte: El horror de vivir en el infierno">
         <a href="podcast.html#paises" class="card__link">
           <img src="https://res.cloudinary.com/duzljw2pp/image/upload/f_auto,q_auto,w_300/v1793879686/paises_edlvfp.jpg" alt="Soldado con boina roja" class="card__image" width="140" height="140">
           <div class="card__body">
             <h3 class="card__title">Países al límite</h3>
-            <p class="card__author" lang="en">Author: Black Mango</p>
-            <p class="card__text"><span class="card__count">4 episodios</span> Corea del Norte, Cuba y los lugares más peligrosos del mundo.</p>
+            <p class="card__count">4 episodios</p>
+            <p class="card__text">Corea del Norte, Cuba y los lugares más peligrosos del mundo.</p>
           </div>
         </a>
       </article>
 
-      <article class="card">
+      <article class="card" data-buscar="Documentales | Salen a grabarlo: de nadar con orcas a las catacumbas de París. | Nadamos con orcas para demostrar que no son tan peligrosas como pensamos | Esto es Colombia: Un país que lucha por cambiar su historia | Esto es Cuba: La terrible realidad de un país atrapado en el tiempo | Dormimos en la isla más embrujada del mundo: La Peste Negra en Poveglia | Entramos en el interior de un volcán: Un día trabajando en el infierno | Entramos al infierno en la Tierra: Las catacumbas de París | Sobreviviendo 24 horas en el bosque sin ayuda: Construimos un refugio | La realidad de Egipto, vlog 1: Un taxista nos intenta robar y tenemos problemas">
         <a href="podcast.html#documentales" class="card__link">
           <img src="https://res.cloudinary.com/duzljw2pp/image/upload/f_auto,q_auto,w_300/v1793879685/documentales_db1tzp.jpg" alt="Presentador entre aletas de orcas en aguas heladas" class="card__image" width="140" height="140">
           <div class="card__body">
             <h3 class="card__title">Documentales</h3>
-            <p class="card__author" lang="en">Author: Black Mango</p>
-            <p class="card__text"><span class="card__count">8 episodios</span> Salen a grabarlo: de nadar con orcas a las catacumbas de París.</p>
+            <p class="card__count">8 episodios</p>
+            <p class="card__text">Salen a grabarlo: de nadar con orcas a las catacumbas de París.</p>
           </div>
         </a>
       </article>
 
-      <article class="card">
+      <article class="card" data-buscar="Charlas y actualidad | Los primeros programas, con invitados y temas de actualidad. | #29 - Nutrición evolutiva: Juan Bola y los hábitos ancestrales | #27 - Estamos destinados a enfermar: Tito Figueroa | #20 - Curiosidades y misterios de Pokémon: Pachi66, historia y creación de Pokémon | #19 - Los oscuros secretos de Hollywood: Jordi Maquiavello, Oscars y cine | #16 - Pablo Meixe: De trabajar en la calle a llenar teatros | #14 - Egipto y sus secretos: La policía nos echa de las pirámides de Giza | #13 - Vladimir Putin y su dura infancia, GTA VI y virus chino cancerígeno | #10 - Conflicto Israel y Palestina, inmigración y Cristiano Ronaldo | #9 - iPhone 15, historia de Corea del Norte y Kim Jong Un | #8 - Grupo Wagner, el caso Rubiales y la situación política en España | #7 - Daniel Sancho y muertes en el Everest | #6 - Inteligencia artificial y anécdotas en EE. UU. | #5 - ADMESS, Martin Garrix y la vida de un productor de música | #4 - Niños perdidos en el Amazonas, tiburón en Egipto y Apple Vision | #3 - Psicología y situación actual en España, con Cristina Allo | #2 - Actualidad, Bono Cultural e inteligencias artificiales | #1 - Indonesia">
         <a href="podcast.html#charlas" class="card__link">
           <img src="https://res.cloudinary.com/duzljw2pp/image/upload/f_auto,q_auto,w_300/v1793879685/charlas_nf750h.jpg" alt="Presentador de Black Mango hablando al micrófono" class="card__image" width="140" height="140">
           <div class="card__body">
             <h3 class="card__title">Charlas y actualidad</h3>
-            <p class="card__author" lang="en">Author: Black Mango</p>
-            <p class="card__text"><span class="card__count">17 episodios</span> Los primeros programas, con invitados y temas de actualidad.</p>
+            <p class="card__count">17 episodios</p>
+            <p class="card__text">Los primeros programas, con invitados y temas de actualidad.</p>
           </div>
         </a>
       </article>
@@ -281,7 +280,7 @@
   <footer class="footer">
     <div class="footer__inner">
       <div class="footer__brand">
-        <p class="footer__title">Podcaster</p>
+        <p class="footer__title">Black Mango</p>
         <p class="footer__text">Todos los episodios de Black Mango separados por temáticas: historia, crímenes y, por supuesto, aventuras.</p>
       </div>
 
@@ -290,7 +289,6 @@
         <ul class="footer__list">
           <li><a href="index.html" class="footer__link">Temas</a></li>
           <li><a href="podcast.html" class="footer__link">Episodios</a></li>
-          <li><a href="episode.html" class="footer__link">Episodio destacado</a></li>
         </ul>
       </nav>
 
